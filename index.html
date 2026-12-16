@@ -3,67 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MHI</title>
-<meta name="description" content="برنامج التدبير والمخازن والموارد البشرية — Logiciel de gestion, stock et paie">
+<title>MHI — برنامج التدبير والمخازن والموارد البشرية</title>
+<meta name="description" content="MHI : logiciel marocain de gestion, stock, facturation et paie pour TPE et PME. برنامج مغربي للتدبير والمخازن والفوترة والأجور.">
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-    background: linear-gradient(135deg, #0f2a43 0%, #14507e 55%, #1b7a6e 100%);
-    color: #123;
-    padding: 24px;
-  }
-  .card {
-    background: #fff;
-    border-radius: 20px;
-    box-shadow: 0 24px 60px rgba(0,0,0,.28);
-    max-width: 560px;
-    width: 100%;
-    text-align: center;
-    padding: 48px 36px 40px;
-  }
-  .logo {
-    width: 84px; height: 84px;
-    margin: 0 auto 20px;
-    border-radius: 22px;
-    background: linear-gradient(135deg, #14507e, #1b7a6e);
-    color: #fff;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 30px; font-weight: 800; letter-spacing: 1px;
-    direction: ltr;
-  }
-  h1 { margin: 0 0 12px; font-size: 44px; letter-spacing: 2px; color: #0f2a43; direction: ltr; }
-  .tagline { margin: 0 0 8px; font-size: 19px; line-height: 1.7; color: #33526b; }
-  .note { margin: 0 0 30px; font-size: 14px; color: #7a8b99; }
-  .download {
-    display: inline-block;
-    background: #1b7a6e;
-    color: #fff;
-    text-decoration: none;
-    font-size: 21px;
-    font-weight: 700;
-    padding: 18px 44px;
-    border-radius: 14px;
-    box-shadow: 0 10px 24px rgba(27,122,110,.35);
-    transition: background .15s ease, transform .15s ease;
-  }
-  .download:hover { background: #14665c; transform: translateY(-1px); }
-  .file { margin-top: 18px; font-size: 13px; color: #7a8b99; direction: ltr; }
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Tahoma,Arial,sans-serif;background:#f1f5f9;color:#0f172a}
+.hero{background:linear-gradient(135deg,#0f172a,#065f46);color:#fff;padding:56px 20px;text-align:center}
+.logo{display:inline-flex;width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,#10b981,#0ea5e9);align-items:center;justify-content:center;font-weight:900;font-size:30px;margin-bottom:18px}
+h1{margin:0 0 10px;font-size:34px}.sub{opacity:.9;font-size:17px;margin:0 0 8px}.fr{opacity:.75;font-size:14px;direction:ltr}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:16px 30px;border-radius:16px;font-weight:900;font-size:16px;text-decoration:none}
+.dl{background:#10b981;color:#fff}.wa{background:#fff;color:#065f46}
+section{max-width:1080px;margin:0 auto;padding:44px 20px}
+h2{text-align:center;font-size:26px;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 6px 24px #0f172a14}
+.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:#475569;line-height:1.7}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.shots figure{margin:0;background:#fff;border-radius:20px;padding:12px;box-shadow:0 6px 24px #0f172a14}
+.shots img{width:100%;border-radius:12px;display:block}
+.shots figcaption{text-align:center;color:#475569;font-weight:700;padding:10px 0 4px}
+.price{text-align:center}.price .amount{font-size:32px;font-weight:900;color:#065f46}
+.price ul{list-style:none;padding:0;margin:14px 0;color:#475569;line-height:2}
+.pop{border:3px solid #10b981}
+footer{text-align:center;color:#64748b;padding:30px 20px 46px}
+.note{text-align:center;color:#475569;margin-top:16px}
 </style>
 </head>
 <body>
-  <main class="card">
-    <div class="logo">MHI</div>
-    <h1>MHI</h1>
-    <p class="tagline">برنامج التدبير والمخازن والموارد البشرية — Logiciel de gestion, stock et paie</p>
-    <p class="note">آخر إصدار — Dernière version</p>
-    <a class="download" href="https://github.com/maroc73/MHI-Downloads/releases/latest/download/MHI-Setup.zip">⬇ تحميل البرنامج — Télécharger</a>
-    <div class="file">MHI-Setup.zip</div>
-  </main>
+<header class="hero">
+<div class="logo">MHI</div>
+<h1>برنامج التدبير والمخازن والموارد البشرية</h1>
+<p class="sub">الفوترة، المخزون، الأجور والحضور — في برنامج واحد، بالعربية والفرنسية والإنجليزية</p>
+<p class="fr">Gestion, stock, facturation et paie — pour les TPE et PME marocaines</p>
+<div class="btns">
+<a class="btn dl" href="https://github.com/maroc73/MHI-Downloads/releases/latest/download/MHI-Setup.zip">⬇ تحميل البرنامج — Télécharger</a>
+<a class="btn wa" href="https://wa.me/212671484482?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%20%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20MHI">طلب عرض تجريبي مجاني — WhatsApp</a>
+</div>
+<p class="note" style="color:#d1fae5">تجربة كاملة ثلاثين يوماً — Essai complet de 30 jours</p>
+</header>
+
+<section>
+<h2>شنو كيدير البرنامج؟</h2>
+<div class="grid">
+<div class="card"><h3>🧾 الفوترة</h3><p>فواتير، عروض أثمنة وسندات تسليم مرقمة تلقائياً، مع الطباعة والتحميل PDF. الفاتورة الملغاة كتبقى باينة وما كتتمسحش.</p></div>
+<div class="card"><h3>📦 المخزون والمخازن</h3><p>تتبع السلعة بالمخازن والدفعات، تنبيه عند نقص المخزون، وثمن الشراء إجباري باش تكون التقارير صحيحة.</p></div>
+<div class="card"><h3>💰 الأجور والموارد البشرية</h3><p>حساب الأجرة بالضريبة وCNSS وAMO، كشوف الأجرة، والحضور من ملف البصمة.</p></div>
+<div class="card"><h3>📊 تقارير صادقة</h3><p>رقم المعاملات، الضريبة، تكلفة السلعة والمصاريف والربح. إلا نقص ثمن الشراء، الربح ما كيتحسبش وما كيتخترعش.</p></div>
+<div class="card"><h3>🖥️ بزاف ديال الحواسيب</h3><p>حاسوب خادم والباقي عملاء، الربط بضغطة زر بلا عناوين شبكة. كل حاسوب إضافي بثمن واضح.</p></div>
+<div class="card"><h3>☁️ النسخة الاحتياطية</h3><p>نسخ احتياطي محلي تلقائي، ونسخة مشفرة في Google Drive ديال الشركة. المعطيات ديالك كتبقى عندك.</p></div>
+</div>
+</section>
+
+<section>
+<h2>صور حقيقية من البرنامج</h2>
+<div class="shots">
+<figure><img src="dashboard.png" alt="لوحة القيادة"><figcaption>لوحة القيادة</figcaption></figure>
+<figure><img src="rapports.png" alt="التقارير"><figcaption>التقارير المالية</figcaption></figure>
+<figure><img src="performance.png" alt="الأداء"><figcaption>أحسن المنتجات والزبناء</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>الأثمنة — ترخيص دائم، بلا اشتراك شهري</h2>
+<div class="grid">
+<div class="card price"><h3>Essentiel</h3><div class="amount">990 DH</div><ul><li>حاسوب واحد</li><li>الفوترة والمخزون</li><li>التقارير</li></ul></div>
+<div class="card price pop"><h3>Pro</h3><div class="amount">1 990 DH</div><ul><li>جوج حواسيب</li><li>كلشي في Essentiel</li><li>الأجور والموارد البشرية والحضور</li></ul></div>
+<div class="card price"><h3>Entreprise</h3><div class="amount">2 990 DH</div><ul><li>ربعة حواسيب</li><li>كلشي في Pro</li><li>كل حاسوب إضافي: 490 DH</li></ul></div>
+</div>
+<p class="note">التركيب والتكوين: 490 DH — مجاني لأول عشرة زبناء. الأثمنة بلا ضريبة.</p>
+<div class="btns">
+<a class="btn dl" href="https://github.com/maroc73/MHI-Downloads/releases/latest/download/MHI-Setup.zip">⬇ تحميل البرنامج</a>
+<a class="btn wa" style="background:#065f46;color:#fff" href="https://wa.me/212671484482?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%20%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20MHI">WhatsApp : 0671 484 482</a>
+</div>
+</section>
+
+<footer>MHI — برنامج مغربي للتدبير والمخازن والموارد البشرية<br>الدعم عبر WhatsApp : 0671 484 482</footer>
 </body>
 </html>
