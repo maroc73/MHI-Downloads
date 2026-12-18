@@ -202,11 +202,11 @@ function setLang(l){
   const wa = "https://wa.me/212671484482?text=" + encodeURIComponent(WA_MSG[l]);
   document.getElementById("wa1").href = wa;
   document.getElementById("wa2").href = wa;
-  try{ localStorage.setItem("mhi-lang", l); }catch(e){}
+  try{ localStorage.setItem("mhi-lang2", l); }catch(e){}
 }
 document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 let start = "fr";
-try{ start = localStorage.getItem("mhi-lang") || "fr"; }catch(e){}
+try{ start = localStorage.getItem("mhi-lang2") || "fr"; }catch(e){}
 if(!T[start]) start = "fr";
 setLang(start);
 </script>
