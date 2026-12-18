@@ -206,7 +206,7 @@ function setLang(l){
 }
 document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 let start = "ar";
-try{ start = localStorage.getItem("mhi-lang") || ((navigator.language||"ar").slice(0,2)); }catch(e){}
+try{ start = localStorage.getItem("mhi-lang") || "ar"; }catch(e){}
 if(!T[start]) start = "ar";
 setLang(start);
 </script>
