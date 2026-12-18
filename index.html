@@ -205,9 +205,9 @@ function setLang(l){
   try{ localStorage.setItem("mhi-lang", l); }catch(e){}
 }
 document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
-let start = "ar";
-try{ start = localStorage.getItem("mhi-lang") || "ar"; }catch(e){}
-if(!T[start]) start = "ar";
+let start = "fr";
+try{ start = localStorage.getItem("mhi-lang") || "fr"; }catch(e){}
+if(!T[start]) start = "fr";
 setLang(start);
 </script>
 <div class="lightbox" id="lightbox"><span class="x">&times;</span><img id="lightbox-img" alt=""></div>
