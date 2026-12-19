@@ -71,6 +71,26 @@ tr:last-child td{border-bottom:0}
 footer{text-align:center;color:#64748b;padding:34px 20px 48px;font-size:15px}
 .ltr{direction:ltr;unicode-bidi:isolate}
 @media(max-width:640px){nav a.link{display:none}.btn{width:100%;max-width:380px}table{min-width:0;font-size:13px}th,td{padding:10px 6px}}
+/* Live style: feature + screenshot cards */
+@keyframes liveIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes liveFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#features .card{animation:liveIn .6s ease both;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+#features .card:nth-child(2){animation-delay:.05s}#features .card:nth-child(3){animation-delay:.1s}#features .card:nth-child(4){animation-delay:.15s}#features .card:nth-child(5){animation-delay:.2s}#features .card:nth-child(6){animation-delay:.25s}#features .card:nth-child(7){animation-delay:.3s}#features .card:nth-child(8){animation-delay:.35s}#features .card:nth-child(9){animation-delay:.4s}#features .card:nth-child(10){animation-delay:.45s}
+#features .card .ic{display:inline-block;animation:liveFloat 3.2s ease-in-out infinite}
+#features .card:nth-child(even) .ic{animation-delay:1.6s}
+.shots figure{overflow:hidden;animation:liveIn .6s ease both;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.shots img{transition:transform .45s ease}
+@media(hover:hover) and (pointer:fine){
+#features .card:hover{transform:translateY(-6px);border-color:#10b98166;box-shadow:0 18px 38px #0596692e,0 0 0 1px #10b98133}
+.shots figure:hover{transform:translateY(-6px) rotate(-.4deg);border-color:#0ea5e966;box-shadow:0 20px 42px #0ea5e92e}
+.shots figure:hover img{transform:scale(1.035)}
+}
+@media(prefers-reduced-motion:reduce){
+#features .card,#features .card .ic,.shots figure{animation:none}
+#features .card,.shots figure,.shots img{transition:none}
+#features .card:hover,.shots figure:hover,.shots figure:hover img{transform:none}
+html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
