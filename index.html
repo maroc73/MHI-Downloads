@@ -72,20 +72,20 @@ footer{text-align:center;color:#64748b;padding:34px 20px 48px;font-size:15px}
 .ltr{direction:ltr;unicode-bidi:isolate}
 @media(max-width:640px){nav a.link{display:none}.btn{width:100%;max-width:380px}table{min-width:0;font-size:13px}th,td{padding:10px 6px}}
 /* Live style v4: minimum motion, subtle slow float only */
-@keyframes liveFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes liveFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @keyframes liveGlow{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.06)}50%{box-shadow:0 6px 18px rgba(0,0,0,.09)}}
 @keyframes shotPan{0%,100%{transform:scale(1.01)}50%{transform:scale(1.03)}}
 #features .card,.shots figure{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .55s ease,transform .55s ease,box-shadow .35s ease,border-color .35s ease}
 #features .card.in,.shots figure.in{opacity:1;transform:translateY(0) scale(1)}
-#features .card.in{animation:liveGlow 8s ease-in-out infinite}
+#features .card.in{animation:liveGlow 20s ease-in-out infinite}
 #features .card:nth-child(3n+2).in{animation-delay:2.6s}
 #features .card:nth-child(3n).in{animation-delay:5.2s}
-#features .card .ic{display:inline-block;line-height:0}#features .card .ic img{width:84px;height:84px;object-fit:cover;border-radius:20px;box-shadow:0 10px 24px rgba(0,0,0,.22)}#features .card .ic{font-size:38px;animation:liveFloat 6s ease-in-out infinite;will-change:transform}
+#features .card .ic{display:inline-block;line-height:0}#features .card .ic img{width:84px;height:84px;object-fit:cover;border-radius:20px;box-shadow:0 10px 24px rgba(0,0,0,.22)}#features .card .ic{font-size:38px;animation:liveFloat 14s ease-in-out infinite;will-change:transform}
 #features .card:nth-child(even) .ic{animation-delay:3s}
 #features .card:nth-child(3n) .ic{animation-delay:1.5s}
 .shots figure{overflow:hidden}
-.shots figure.in{animation:liveGlow 10s ease-in-out infinite}
-.shots figure.in img{animation:shotPan 14s ease-in-out infinite;will-change:transform}
+.shots figure.in{animation:liveGlow 20s ease-in-out infinite}
+.shots figure.in img{animation:shotPan 30s ease-in-out infinite;will-change:transform}
 @media(hover:hover) and (pointer:fine){
 #features .card.in:hover{transform:translateY(-2px);border-color:#10b98144}
 .shots figure.in:hover{transform:translateY(-2px);border-color:#0ea5e966;box-shadow:0 20px 42px #0ea5e92e}
