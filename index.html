@@ -71,27 +71,29 @@ tr:last-child td{border-bottom:0}
 footer{text-align:center;color:#64748b;padding:34px 20px 48px;font-size:15px}
 .ltr{direction:ltr;unicode-bidi:isolate}
 @media(max-width:640px){nav a.link{display:none}.btn{width:100%;max-width:380px}table{min-width:0;font-size:13px}th,td{padding:10px 6px}}
-/* Live style: feature + screenshot cards */
-@keyframes liveIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@keyframes liveFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-#features .card{animation:liveIn .6s ease both;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
-#features .card:nth-child(2){animation-delay:.05s}#features .card:nth-child(3){animation-delay:.1s}#features .card:nth-child(4){animation-delay:.15s}#features .card:nth-child(5){animation-delay:.2s}#features .card:nth-child(6){animation-delay:.25s}#features .card:nth-child(7){animation-delay:.3s}#features .card:nth-child(8){animation-delay:.35s}#features .card:nth-child(9){animation-delay:.4s}#features .card:nth-child(10){animation-delay:.45s}
-#features .card .ic{display:inline-block;animation:liveFloat 3.2s ease-in-out infinite}
-#features .card:nth-child(even) .ic{animation-delay:1.6s}
-.shots figure{overflow:hidden;animation:liveIn .6s ease both;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
-.shots img{transition:transform .45s ease}
+/* Live style v2: visible on phone, triggered on scroll into view */
+@keyframes liveFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.06)}}
+@keyframes liveGlow{0%,100%{box-shadow:0 4px 18px #05966914}50%{box-shadow:0 10px 30px #05966933,0 0 0 1px #10b98140}}
+@keyframes shotPan{0%,100%{transform:scale(1.02) translateY(0)}50%{transform:scale(1.07) translateY(-4px)}}
+#features .card,.shots figure{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease,box-shadow .35s ease,border-color .35s ease}
+#features .card.in,.shots figure.in{opacity:1;transform:translateY(0)}
+#features .card.in{animation:liveGlow 3.6s ease-in-out infinite}
+#features .card:nth-child(even).in{animation-delay:1.8s}
+#features .card .ic{display:inline-block;animation:liveFloat 2.8s ease-in-out infinite}
+#features .card:nth-child(even) .ic{animation-delay:1.4s}
+.shots figure{overflow:hidden}
+.shots figure.in img{animation:shotPan 7s ease-in-out infinite}
 @media(hover:hover) and (pointer:fine){
-#features .card:hover{transform:translateY(-6px);border-color:#10b98166;box-shadow:0 18px 38px #0596692e,0 0 0 1px #10b98133}
-.shots figure:hover{transform:translateY(-6px) rotate(-.4deg);border-color:#0ea5e966;box-shadow:0 20px 42px #0ea5e92e}
-.shots figure:hover img{transform:scale(1.035)}
+#features .card.in:hover{transform:translateY(-6px);border-color:#10b98166}
+.shots figure.in:hover{transform:translateY(-6px) rotate(-.4deg);border-color:#0ea5e966;box-shadow:0 20px 42px #0ea5e92e}
 }
 @media(prefers-reduced-motion:reduce){
-#features .card,#features .card .ic,.shots figure{animation:none}
-#features .card,.shots figure,.shots img{transition:none}
-#features .card:hover,.shots figure:hover,.shots figure:hover img{transform:none}
+#features .card,.shots figure{opacity:1;transform:none;transition:none;animation:none}
+#features .card .ic,.shots figure.in img{animation:none}
 html{scroll-behavior:auto}
 }
 </style>
+<noscript><style>#features .card,.shots figure{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <nav><div class="in">
@@ -232,5 +234,8 @@ setLang(start);
 </script>
 <div class="lightbox" id="lightbox"><span class="x">&times;</span><img id="lightbox-img" alt=""></div>
 <script>document.querySelectorAll(".shots img").forEach(function(i){i.addEventListener("click",function(){document.getElementById("lightbox-img").src=i.src;document.getElementById("lightbox").classList.add("open")})});document.getElementById("lightbox").addEventListener("click",function(){this.classList.remove("open")});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.getElementById("lightbox").classList.remove("open")});</script>
+<script>
+(function(){var els=document.querySelectorAll('#features .card,.shots figure');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.18});els.forEach(function(e){io.observe(e)})})();
+</script>
 </body>
 </html>
