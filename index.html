@@ -47,8 +47,8 @@ h2{text-align:center;font-size:clamp(23px,3.6vw,30px);margin:0 0 10px}
 .lightbox .x{position:absolute;top:16px;inset-inline-end:20px;color:#fff;font-size:34px;font-weight:900;line-height:1;background:none;border:0;cursor:pointer;padding:6px 12px}
 .lightbox figure{margin:0;text-align:center;max-width:1100px;width:100%}
 .lightbox figcaption{color:#fff;font-weight:800;margin-top:12px;font-size:17px}
-#features .card{cursor:pointer}
-#features .card .ex-hint{display:inline-block;margin-top:14px;color:#059669;font-weight:800;font-size:13px}
+[data-example]{cursor:pointer}
+[data-example] .ex-hint{display:inline-block;margin-top:14px;color:#059669;font-weight:800;font-size:13px}
 #features .card:focus-visible{outline:3px solid #10b981;outline-offset:3px}
 .shots figcaption{text-align:center;color:var(--mut);font-weight:700;padding:12px 0 4px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
@@ -174,12 +174,12 @@ html{scroll-behavior:auto}
 <section id="new">
 <h2 data-k="n_h"></h2><p class="lead" data-k="n_lead"></p>
 <div class="grid">
-<div class="card"><div class="ic"><img src="icon-invoice.webp" alt="" width="84" height="84" loading="lazy"></div><h3 data-k="n1t"></h3><p data-k="n1p"></p></div>
-<div class="card"><div class="ic"><img src="icon-payroll.webp" alt="" width="84" height="84" loading="lazy"></div><h3 data-k="n2t"></h3><p data-k="n2p"></p></div>
-<div class="card"><div class="ic"><img src="icon-clients.webp" alt="" width="84" height="84" loading="lazy"></div><h3 data-k="n3t"></h3><p data-k="n3p"></p></div>
-<div class="card"><div class="ic"><img src="icon-network.webp" alt="" width="84" height="84" loading="lazy"></div><h3 data-k="n4t"></h3><p data-k="n4p"></p></div>
-<div class="card"><div class="ic"><img src="icon-backup.webp" alt="" width="84" height="84" loading="lazy"></div><h3 data-k="n5t"></h3><p data-k="n5p"></p></div>
-<div class="card"><div class="ic"><img src="icon-secretary.webp" alt="" width="84" height="84" loading="lazy"></div><h3 data-k="n6t"></h3><p data-k="n6p"></p></div>
+<div class="card" data-example="0" tabindex="0" role="button"><div class="ic"><img src="icon-invoice.webp" alt="" width="84" height="84" loading="lazy"></div><h3 data-k="n1t"></h3><p data-k="n1p"></p></div>
+<div class="card" data-example="2" tabindex="0" role="button"><div class="ic"><img src="icon-payroll.webp" alt="" width="84" height="84" loading="lazy"></div><h3 data-k="n2t"></h3><p data-k="n2p"></p></div>
+<div class="card" data-example="10" tabindex="0" role="button"><div class="ic"><img src="icon-clients.webp" alt="" width="84" height="84" loading="lazy"></div><h3 data-k="n3t"></h3><p data-k="n3p"></p></div>
+<div class="card" data-example="11" tabindex="0" role="button"><div class="ic"><img src="icon-network.webp" alt="" width="84" height="84" loading="lazy"></div><h3 data-k="n4t"></h3><p data-k="n4p"></p></div>
+<div class="card" data-example="12" tabindex="0" role="button"><div class="ic"><img src="icon-backup.webp" alt="" width="84" height="84" loading="lazy"></div><h3 data-k="n5t"></h3><p data-k="n5p"></p></div>
+<div class="card" data-example="13" tabindex="0" role="button"><div class="ic"><img src="icon-secretary.webp" alt="" width="84" height="84" loading="lazy"></div><h3 data-k="n6t"></h3><p data-k="n6p"></p></div>
 </div>
 </section>
 
@@ -199,53 +199,53 @@ html{scroll-behavior:auto}
 <section id="workflow">
 <h2 data-k="w_h"></h2><p class="lead" data-k="w_lead"></p>
 <div class="flow">
-<div class="step"><b class="n">1</b><h3 data-k="w1t"></h3><p data-k="w1p"></p></div>
-<div class="step"><b class="n">2</b><h3 data-k="w2t"></h3><p data-k="w2p"></p></div>
-<div class="step"><b class="n">3</b><h3 data-k="w3t"></h3><p data-k="w3p"></p></div>
-<div class="step"><b class="n">4</b><h3 data-k="w4t"></h3><p data-k="w4p"></p></div>
+<div class="step" data-example="0" tabindex="0" role="button"><b class="n">1</b><h3 data-k="w1t"></h3><p data-k="w1p"></p></div>
+<div class="step" data-example="0" tabindex="0" role="button"><b class="n">2</b><h3 data-k="w2t"></h3><p data-k="w2p"></p></div>
+<div class="step" data-example="1" tabindex="0" role="button"><b class="n">3</b><h3 data-k="w3t"></h3><p data-k="w3p"></p></div>
+<div class="step" data-example="10" tabindex="0" role="button"><b class="n">4</b><h3 data-k="w4t"></h3><p data-k="w4p"></p></div>
 </div>
 </section>
 
 <section id="modules">
 <h2 data-k="m_h"></h2><p class="lead" data-k="m_lead"></p>
 <div class="mods">
-<div class="card"><h3 data-k="m1t"></h3><ul><li data-k="m1a"></li><li data-k="m1b"></li><li data-k="m1c"></li><li data-k="m1d"></li></ul></div>
-<div class="card"><h3 data-k="m2t"></h3><ul><li data-k="m2a"></li><li data-k="m2b"></li><li data-k="m2c"></li><li data-k="m2d"></li></ul></div>
-<div class="card"><h3 data-k="m3t"></h3><ul><li data-k="m3a"></li><li data-k="m3b"></li><li data-k="m3c"></li><li data-k="m3d"></li></ul></div>
-<div class="card"><h3 data-k="m4t"></h3><ul><li data-k="m4a"></li><li data-k="m4b"></li><li data-k="m4c"></li><li data-k="m4d"></li></ul></div>
+<div class="card" data-example="0" tabindex="0" role="button"><h3 data-k="m1t"></h3><ul><li data-k="m1a"></li><li data-k="m1b"></li><li data-k="m1c"></li><li data-k="m1d"></li></ul></div>
+<div class="card" data-example="1" tabindex="0" role="button"><h3 data-k="m2t"></h3><ul><li data-k="m2a"></li><li data-k="m2b"></li><li data-k="m2c"></li><li data-k="m2d"></li></ul></div>
+<div class="card" data-example="2" tabindex="0" role="button"><h3 data-k="m3t"></h3><ul><li data-k="m3a"></li><li data-k="m3b"></li><li data-k="m3c"></li><li data-k="m3d"></li></ul></div>
+<div class="card" data-example="3" tabindex="0" role="button"><h3 data-k="m4t"></h3><ul><li data-k="m4a"></li><li data-k="m4b"></li><li data-k="m4c"></li><li data-k="m4d"></li></ul></div>
 </div>
 </section>
 
 <section id="reports">
 <h2 data-k="d_h"></h2><p class="lead" data-k="d_lead"></p>
 <div class="grid">
-<div class="card"><h3 data-k="d1t"></h3><p data-k="d1p"></p></div>
-<div class="card"><h3 data-k="d2t"></h3><p data-k="d2p"></p></div>
-<div class="card"><h3 data-k="d3t"></h3><p data-k="d3p"></p></div>
-<div class="card"><h3 data-k="d4t"></h3><p data-k="d4p"></p></div>
+<div class="card" data-example="14" tabindex="0" role="button"><h3 data-k="d1t"></h3><p data-k="d1p"></p></div>
+<div class="card" data-example="10" tabindex="0" role="button"><h3 data-k="d2t"></h3><p data-k="d2p"></p></div>
+<div class="card" data-example="1" tabindex="0" role="button"><h3 data-k="d3t"></h3><p data-k="d3p"></p></div>
+<div class="card" data-example="15" tabindex="0" role="button"><h3 data-k="d4t"></h3><p data-k="d4p"></p></div>
 </div>
 </section>
 
 <section id="trust">
 <h2 data-k="y_h"></h2><p class="lead" data-k="y_lead"></p>
 <div class="why">
-<div class="card"><h3 data-k="y1t"></h3><p data-k="y1p"></p></div>
-<div class="card"><h3 data-k="y2t"></h3><p data-k="y2p"></p></div>
-<div class="card"><h3 data-k="y3t"></h3><p data-k="y3p"></p></div>
-<div class="card"><h3 data-k="y4t"></h3><p data-k="y4p"></p></div>
-<div class="card"><h3 data-k="y5t"></h3><p data-k="y5p"></p></div>
-<div class="card"><h3 data-k="y6t"></h3><p data-k="y6p"></p></div>
+<div class="card" data-example="5" tabindex="0" role="button"><h3 data-k="y1t"></h3><p data-k="y1p"></p></div>
+<div class="card" data-example="12" tabindex="0" role="button"><h3 data-k="y2t"></h3><p data-k="y2p"></p></div>
+<div class="card" data-example="7" tabindex="0" role="button"><h3 data-k="y3t"></h3><p data-k="y3p"></p></div>
+<div class="card" data-example="9" tabindex="0" role="button"><h3 data-k="y4t"></h3><p data-k="y4p"></p></div>
+<div class="card" data-example="2" tabindex="0" role="button"><h3 data-k="y5t"></h3><p data-k="y5p"></p></div>
+<div class="card" data-example="4" tabindex="0" role="button"><h3 data-k="y6t"></h3><p data-k="y6p"></p></div>
 </div>
 </section>
 
 <section id="pricing">
 <h2 data-k="p_h"></h2><p class="lead" data-k="p_lead"></p>
 <div class="grid">
-<div class="card price"><h3>Essentiel</h3><p class="per" data-k="e_for"></p><div class="amount">990 DH</div><div class="per" data-k="once"></div>
+<div class="card price" data-example="14" tabindex="0" role="button"><h3>Essentiel</h3><p class="per" data-k="e_for"></p><div class="amount">990 DH</div><div class="per" data-k="once"></div>
 <ul><li data-k="e_acc"></li><li data-k="e1"></li><li data-k="e2"></li><li data-k="e3"></li><li data-k="e4"></li></ul></div>
-<div class="card price"><h3>Pro</h3><p class="per" data-k="pr_for"></p><div class="amount">1990 DH</div><div class="per" data-k="once"></div>
+<div class="card price" data-example="2" tabindex="0" role="button"><h3>Pro</h3><p class="per" data-k="pr_for"></p><div class="amount">1990 DH</div><div class="per" data-k="once"></div>
 <ul><li data-k="pr_acc"></li><li data-k="pr1"></li><li data-k="pr2"></li><li data-k="pr3"></li><li data-k="pr4"></li><li data-k="pr5"></li></ul></div>
-<div class="card price"><h3>Entreprise</h3><p class="per" data-k="en_for"></p><div class="amount">2990 DH</div><div class="per" data-k="once"></div>
+<div class="card price" data-example="9" tabindex="0" role="button"><h3>Entreprise</h3><p class="per" data-k="en_for"></p><div class="amount">2990 DH</div><div class="per" data-k="once"></div>
 <ul><li data-k="en_acc"></li><li data-k="en1"></li><li data-k="en2"></li><li data-k="en3"></li><li data-k="en4"></li><li data-k="en5"></li></ul></div>
 </div>
 <div class="tblwrap"><table>
@@ -362,21 +362,21 @@ setLang(start);
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true"><button class="x" id="lightbox-close" aria-label="Close">&times;</button><figure><img id="lightbox-img" alt=""><figcaption id="lightbox-cap"></figcaption></figure></div>
 <script>
 var EXAMPLES={
-fr:["facture-fr.png","stock-fr.png","bulletin-fr.png","rapports.png","secretariat-fr.png","backup-fr.png","expenses-fr.png","clients-fr.png","facture-fr.png","network-fr.png"],
-ar:["facture-ar.png","stock-ar.png","bulletin-ar.png","rapports-ar.png","secretariat-ar.png","backup-ar.png","expenses-ar.png","clients-ar.png","facture-ar.png","network-ar.png"],
-en:["facture-en.png","stock-en.png","bulletin-en.png","rapports-en.png","secretariat-en.png","backup-en.png","expenses-en.png","clients-en.png","facture-en.png","network-en.png"]};
+fr:["facture-fr.png","stock-fr.png","bulletin-fr.png","rapports.png","secretariat-fr.png","backup-fr.png","expenses-fr.png","clients-fr.png","facture-fr.png","network-fr.png","tasks-fr.png","link-fr.png","accounts-fr.png","attendance-fr.png","dashboard.png","performance.png"],
+ar:["facture-ar.png","stock-ar.png","bulletin-ar.png","rapports-ar.png","secretariat-ar.png","backup-ar.png","expenses-ar.png","clients-ar.png","facture-ar.png","network-ar.png","tasks-ar.png","link-ar.png","accounts-ar.png","attendance-ar.png","dashboard-ar.png","performance-ar.png"],
+en:["facture-en.png","stock-en.png","bulletin-en.png","rapports-en.png","secretariat-en.png","backup-en.png","expenses-en.png","clients-en.png","facture-en.png","network-en.png","tasks-en.png","link-en.png","accounts-en.png","attendance-en.png","dashboard-en.png","performance-en.png"]};
 var EX_HINT={fr:"Voir un exemple du programme \u2192",ar:"شاهد مثالاً من البرنامج \u2190",en:"See a program example \u2192"};
 function exLang(){return (typeof currentLang!=="undefined"&&EXAMPLES[currentLang])?currentLang:"fr"}
 function openLightbox(src,cap){var lb=document.getElementById("lightbox");document.getElementById("lightbox-img").src=src;document.getElementById("lightbox-cap").textContent=cap||"";lb.classList.add("open")}
 function closeLightbox(){document.getElementById("lightbox").classList.remove("open")}
 document.querySelectorAll(".shots img").forEach(function(i){i.addEventListener("click",function(){var f=i.closest("figure");openLightbox(i.src,f?f.querySelector("figcaption").textContent:"")})});
-document.querySelectorAll("#features .card[data-example]").forEach(function(c){
+document.querySelectorAll("[data-example]").forEach(function(c){
  var hint=document.createElement("span");hint.className="ex-hint";c.appendChild(hint);
  function open(){var h=c.querySelector("h3");openLightbox(EXAMPLES[exLang()][+c.dataset.example],h?h.textContent:"")}
  c.addEventListener("click",open);
  c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
 });
-function refreshHints(){document.querySelectorAll("#features .ex-hint").forEach(function(h){h.textContent=EX_HINT[exLang()]})}
+function refreshHints(){document.querySelectorAll(".ex-hint").forEach(function(h){h.textContent=EX_HINT[exLang()]})}
 document.querySelectorAll(".langs button").forEach(function(b){b.addEventListener("click",function(){setTimeout(refreshHints,0)})});
 refreshHints();
 document.getElementById("lightbox").addEventListener("click",function(e){if(e.target===this||e.target.id==="lightbox-close")closeLightbox()});
