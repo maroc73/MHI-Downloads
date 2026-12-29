@@ -33,7 +33,7 @@ h1{margin:0 auto 14px;font-size:clamp(28px,5vw,44px);max-width:820px;line-height
 .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 .badges span{background:#ffffff1f;border:1px solid #ffffff33;padding:7px 16px;border-radius:999px;font-size:14px;font-weight:700}
 .badges span.ltr{background:none;border:none;padding:0;border-radius:0}
-section{max-width:1120px;margin:auto;padding:52px 20px}
+section{max-width:1120px;margin:auto;padding:52px 20px;scroll-margin-top:80px}
 h2{text-align:center;font-size:clamp(23px,3.6vw,30px);margin:0 0 10px}
 .lead{text-align:center;color:var(--mut);max-width:720px;margin:0 auto 30px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
@@ -121,6 +121,16 @@ html{scroll-behavior:auto}
 .pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:0 0 14px}
 .pc-grid div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-weight:800;line-height:1.8}
 .pc-card p{margin:8px 0;line-height:1.9;color:var(--ink)}
+
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.vcard{background:#fff;border-radius:20px;padding:12px;box-shadow:0 6px 24px #0f172a12;border:1px solid var(--line)}
+.vbox{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0f172a,#064e3b);border-radius:12px;overflow:hidden}
+.vbox video{width:100%;height:100%;display:block;background:#000}
+.vplay{position:absolute;inset:0;width:100%;border:0;background:transparent;color:#fff;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.vplay .tri{width:64px;height:64px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:26px;padding-inline-start:5px;box-shadow:0 12px 30px #0008}
+.vplay .num{font-weight:900;font-size:15px;opacity:.95}
+.vcard h3{margin:12px 4px 2px;font-size:17px;text-align:center}
+.vcard .vopen{display:block;text-align:center;color:var(--green2);font-weight:800;font-size:14px;text-decoration:none;padding-bottom:6px}
 </style>
 <noscript><style>#features .card,.shots figure{opacity:1!important;transform:none!important}</style></noscript>
 </head>
@@ -129,6 +139,7 @@ html{scroll-behavior:auto}
 <span class="brand"><img src="mhi-logo.png" alt="MHI" style="width:38px;height:38px;border-radius:11px;object-fit:cover"> MHI</span>
 <a class="link" href="#features" data-k="nav_f"></a>
 <a class="link" href="#shots" data-k="nav_s"></a>
+<a class="link" href="#videos" id="nav-videos">Vidéos</a>
 <a class="link" href="#pricing" data-k="nav_p"></a>
 <a class="link" href="#faq" data-k="nav_q"></a>
 <span class="sp"></span>
@@ -204,6 +215,12 @@ html{scroll-behavior:auto}
 <figure><img data-shot="5" src="network-fr.png" alt="MHI network configuration"><figcaption data-k="s6"></figcaption></figure>
 <figure><img data-shot="6" src="link-fr.png" alt="MHI computer linking"><figcaption data-k="s7"></figcaption></figure>
 </div>
+</section>
+
+
+<section id="videos">
+<h2 id="videos-h"></h2><p class="lead" id="videos-lead"></p>
+<div class="vgrid" id="vgrid"></div>
 </section>
 
 <section id="workflow">
@@ -421,6 +438,47 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbo
   document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',sharePage);});
 })();
 
+</script>
+
+<script>
+(function(){
+var BASE=(location.protocol==="file:")?"../../../../your_files/mhi-videos-redo-2026-12-28/":"https://github.com/maroc73/MHI-Downloads/releases/download/videos-v1/";
+var VOICE={ar:"hamed",fr:"henri",en:"ryan"};
+var SLUGS=["01-inscription","02-dashboard","03-warehouses","04-suppliers","05-clients","06-products","07-devis","08-invoices","09-bl","10-attendance","11-employees","12-payroll","13-tasks","14-appointments","15-expenses","16-reports","17-settings-accounts","18-backup-cloud","19-linking"];
+var TXT={
+ar:{nav:"الفيديوهات",h:"فيديوهات شرح البرنامج",lead:"شاهد كل قسم من البرنامج خطوة بخطوة، بترتيب أقسام البرنامج.",open:"فتح الفيديو",titles:["التسجيل وربط الهاتف","لوحة القيادة","المخازن","الموردون","الزبناء","السلع","عروض الأسعار","الفواتير","وصولات التسليم","الحضور وتسجيل الحضور","الأجراء","الأجور","المهام","المواعيد","المصاريف","التقارير","الإعدادات والحسابات","حماية المعطيات والنسخ الاحتياطي","ربط الحواسيب"]},
+fr:{nav:"Vidéos",h:"Vidéos de présentation du logiciel",lead:"Découvrez chaque section du logiciel, étape par étape, dans l'ordre des sections.",open:"Ouvrir la vidéo",titles:["Inscription et liaison du téléphone","Tableau de bord","Dépôts","Fournisseurs","Clients","Produits","Devis","Factures","Bons de livraison","Présences et enregistrement des présences","Salariés","Paie","Tâches","Rendez-vous","Dépenses","Rapports","Paramètres et comptes","Protection des données et sauvegarde","Liaison des ordinateurs"]},
+en:{nav:"Videos",h:"Program walkthrough videos",lead:"Watch every section of the program, step by step, in program order.",open:"Open the video",titles:["Registration and phone linking","Dashboard","Warehouses","Suppliers","Clients","Products","Quotes","Invoices","Delivery notes","Attendance and attendance recording","Employees","Payroll","Tasks","Appointments","Expenses","Reports","Settings and accounts","Data protection and backup","Computer linking"]}
+};
+function renderVideos(l){
+ if(!TXT[l])l="fr";
+ var t=TXT[l];
+ document.getElementById("nav-videos").textContent=t.nav;
+ document.getElementById("videos-h").textContent=t.h;
+ document.getElementById("videos-lead").textContent=t.lead;
+ var g=document.getElementById("vgrid");g.innerHTML="";
+ SLUGS.forEach(function(slug,i){
+  var file="mhi-"+slug+"-"+VOICE[l]+".mp4";
+  var card=document.createElement("div");card.className="vcard";
+  var box=document.createElement("div");box.className="vbox";
+  var btn=document.createElement("button");btn.type="button";btn.className="vplay";
+  btn.setAttribute("aria-label",t.titles[i]);
+  btn.innerHTML='<span class="tri">▶</span><span class="num">'+(i+1)+" / 19</span>";
+  btn.addEventListener("click",function(){
+    var v=document.createElement("video");
+    v.controls=true;v.autoplay=true;v.playsInline=true;v.preload="auto";v.src=BASE+file;
+    box.innerHTML="";box.appendChild(v);
+    var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+  });
+  box.appendChild(btn);
+  var h=document.createElement("h3");h.textContent=(i+1)+". "+t.titles[i];
+  var a=document.createElement("a");a.className="vopen";a.href=BASE+file;a.target="_blank";a.rel="noopener";a.textContent=t.open;
+  card.appendChild(box);card.appendChild(h);card.appendChild(a);g.appendChild(card);
+ });
+}
+document.querySelectorAll(".langs button").forEach(function(b){b.addEventListener("click",function(){setTimeout(function(){renderVideos(b.dataset.lang)},0)})});
+renderVideos((typeof currentLang!=="undefined")?currentLang:"fr");
+})();
 </script>
 </body>
 </html>
