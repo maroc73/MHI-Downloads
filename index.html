@@ -362,10 +362,11 @@ function setLang(l){
   const wa = "https://wa.me/212671484482?text=" + encodeURIComponent(WA_MSG[l]);
   document.getElementById("wa2").href = wa;
   try{ localStorage.setItem("mhi-lang2", l); }catch(e){}
+  try{ const u=new URL(location.href); u.searchParams.set("lang",l); history.replaceState(null,"",u); }catch(e){}
 }
 document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 let start = "fr";
-try{ start = localStorage.getItem("mhi-lang2") || "fr"; }catch(e){}
+try{ start = new URLSearchParams(location.search).get("lang") || localStorage.getItem("mhi-lang2") || "fr"; }catch(e){}
 if(!T[start]) start = "fr";
 
 setLang(start);
@@ -404,7 +405,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbo
   function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},2600);}
   async function sharePage(){
     var t=T[currentLang]||T.fr;
-    var url='https://maroc73.github.io/MHI-Downloads/';
+    var url='https://maroc73.github.io/MHI-Downloads/?lang='+(currentLang||'fr');
     var data={title:t.title,text:t.share_text,url:url};
     if(navigator.share){
       try{await navigator.share(data);return;}catch(e){if(e&&e.name==='AbortError')return;}
