@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<!-- MHI landing v20261229-videos-button -->
 <link rel="icon" type="image/png" href="mhi-logo.png">
 <title>MHI — Gestion, stock et ressources humaines</title>
 <meta name="description" content="MHI : logiciel marocain de gestion, stock, facturation et paie. Moroccan management, stock and payroll software. Essai gratuit 30 jours — Free 30-day trial.">
@@ -15,6 +19,9 @@ nav .in{max-width:1120px;margin:auto;padding:12px 20px;display:flex;align-items:
 .brand{font-weight:900;font-size:22px;display:flex;align-items:center;gap:10px}
 .brand i{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#10b981,#0ea5e9);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:15px}
 nav a.link{text-decoration:none;opacity:.88;font-weight:600;color:#fff}
+nav a#nav-videos{background:#d4af37;color:#0f172a;opacity:1;font-weight:900;padding:9px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 14px #0006}
+nav a#nav-videos:hover{background:#f0c94a}
+.btn.videos{background:#d4af37;color:#0f172a;border:2px solid #d4af37}.btn.videos:hover{background:#f0c94a}
 nav .sp{flex:1}
 .langs{display:flex;gap:6px}
 .langs button{background:#ffffff1a;color:#fff;border:1px solid #ffffff40;border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;font-family:inherit;font-size:14px}
@@ -86,7 +93,7 @@ tr:last-child td{border-bottom:0}
 .cta h2{color:#fff}.cta p{opacity:.9;max-width:640px;margin:0 auto}
 footer{text-align:center;color:#64748b;padding:34px 20px 48px;font-size:15px}
 .ltr{direction:ltr;unicode-bidi:isolate}
-@media(max-width:640px){nav a.link{display:none}.btn{width:100%;max-width:380px}table{min-width:0;font-size:13px}th,td{padding:10px 6px}}
+@media(max-width:640px){nav a.link{display:none}nav a#nav-videos{display:inline-block}.btn{width:100%;max-width:380px}table{min-width:0;font-size:13px}th,td{padding:10px 6px}}
 /* Live style v4: minimum motion, subtle slow float only */
 @keyframes liveFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @keyframes liveGlow{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.06)}50%{box-shadow:0 6px 18px rgba(0,0,0,.09)}}
@@ -154,6 +161,7 @@ html{scroll-behavior:auto}
 <h1 data-k="h1"></h1>
 <p class="sub" data-k="sub"></p>
 <div class="btns">
+<a class="btn videos" href="#videos" id="hero-videos">▶ Vidéos</a>
 <a class="btn dl" href="https://github.com/maroc73/MHI-Downloads/releases/latest/download/MHI-Setup.zip" data-k="dl"></a>
 <a class="btn wa" href="https://wa.me/212671484482"><span class="ltr">WhatsApp : 0671 484 482</span></a>
 <button type="button" class="btn share" data-share data-k="share"></button>
@@ -422,7 +430,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbo
   function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},2600);}
   async function sharePage(){
     var t=T[currentLang]||T.fr;
-    var url='https://maroc73.github.io/MHI-Downloads/?lang='+(currentLang||'fr');
+    var url='https://maroc73.github.io/MHI-Downloads/?lang='+(currentLang||'fr')+'&v=20261229';
     var data={title:t.title,text:t.share_text,url:url};
     if(navigator.share){
       try{await navigator.share(data);return;}catch(e){if(e&&e.name==='AbortError')return;}
@@ -446,14 +454,15 @@ var BASE=(location.protocol==="file:")?"../../../../your_files/mhi-videos-redo-2
 var VOICE={ar:"hamed",fr:"henri",en:"ryan"};
 var SLUGS=["01-inscription","02-dashboard","03-warehouses","04-suppliers","05-clients","06-products","07-devis","08-invoices","09-bl","10-attendance","11-employees","12-payroll","13-tasks","14-appointments","15-expenses","16-reports","17-settings-accounts","18-backup-cloud","19-linking"];
 var TXT={
-ar:{nav:"الفيديوهات",h:"فيديوهات شرح البرنامج",lead:"شاهد كل قسم من البرنامج خطوة بخطوة، بترتيب أقسام البرنامج.",open:"فتح الفيديو",titles:["التسجيل وربط الهاتف","لوحة القيادة","المخازن","الموردون","الزبناء","السلع","عروض الأسعار","الفواتير","وصولات التسليم","الحضور وتسجيل الحضور","الأجراء","الأجور","المهام","المواعيد","المصاريف","التقارير","الإعدادات والحسابات","حماية المعطيات والنسخ الاحتياطي","ربط الحواسيب"]},
-fr:{nav:"Vidéos",h:"Vidéos de présentation du logiciel",lead:"Découvrez chaque section du logiciel, étape par étape, dans l'ordre des sections.",open:"Ouvrir la vidéo",titles:["Inscription et liaison du téléphone","Tableau de bord","Dépôts","Fournisseurs","Clients","Produits","Devis","Factures","Bons de livraison","Présences et enregistrement des présences","Salariés","Paie","Tâches","Rendez-vous","Dépenses","Rapports","Paramètres et comptes","Protection des données et sauvegarde","Liaison des ordinateurs"]},
-en:{nav:"Videos",h:"Program walkthrough videos",lead:"Watch every section of the program, step by step, in program order.",open:"Open the video",titles:["Registration and phone linking","Dashboard","Warehouses","Suppliers","Clients","Products","Quotes","Invoices","Delivery notes","Attendance and attendance recording","Employees","Payroll","Tasks","Appointments","Expenses","Reports","Settings and accounts","Data protection and backup","Computer linking"]}
+ar:{nav:"▶ الفيديوهات",hero:"▶ شاهد فيديوهات الشرح",h:"فيديوهات شرح البرنامج",lead:"شاهد كل قسم من البرنامج خطوة بخطوة، بترتيب أقسام البرنامج.",open:"فتح الفيديو",titles:["التسجيل وربط الهاتف","لوحة القيادة","المخازن","الموردون","الزبناء","السلع","عروض الأسعار","الفواتير","وصولات التسليم","الحضور وتسجيل الحضور","الأجراء","الأجور","المهام","المواعيد","المصاريف","التقارير","الإعدادات والحسابات","حماية المعطيات والنسخ الاحتياطي","ربط الحواسيب"]},
+fr:{nav:"▶ Vidéos",hero:"▶ Voir les vidéos",h:"Vidéos de présentation du logiciel",lead:"Découvrez chaque section du logiciel, étape par étape, dans l'ordre des sections.",open:"Ouvrir la vidéo",titles:["Inscription et liaison du téléphone","Tableau de bord","Dépôts","Fournisseurs","Clients","Produits","Devis","Factures","Bons de livraison","Présences et enregistrement des présences","Salariés","Paie","Tâches","Rendez-vous","Dépenses","Rapports","Paramètres et comptes","Protection des données et sauvegarde","Liaison des ordinateurs"]},
+en:{nav:"▶ Videos",hero:"▶ Watch the videos",h:"Program walkthrough videos",lead:"Watch every section of the program, step by step, in program order.",open:"Open the video",titles:["Registration and phone linking","Dashboard","Warehouses","Suppliers","Clients","Products","Quotes","Invoices","Delivery notes","Attendance and attendance recording","Employees","Payroll","Tasks","Appointments","Expenses","Reports","Settings and accounts","Data protection and backup","Computer linking"]}
 };
 function renderVideos(l){
  if(!TXT[l])l="fr";
  var t=TXT[l];
  document.getElementById("nav-videos").textContent=t.nav;
+ document.getElementById("hero-videos").textContent=t.hero;
  document.getElementById("videos-h").textContent=t.h;
  document.getElementById("videos-lead").textContent=t.lead;
  var g=document.getElementById("vgrid");g.innerHTML="";
@@ -478,6 +487,9 @@ function renderVideos(l){
 }
 document.querySelectorAll(".langs button").forEach(function(b){b.addEventListener("click",function(){setTimeout(function(){renderVideos(b.dataset.lang)},0)})});
 renderVideos((typeof currentLang!=="undefined")?currentLang:"fr");
+function goHash(){if(location.hash){var el=document.querySelector(location.hash);if(el){el.scrollIntoView({behavior:"auto",block:"start"});}}}
+goHash();requestAnimationFrame(goHash);
+window.addEventListener("load",function(){goHash();setTimeout(goHash,300);setTimeout(goHash,1000);});
 })();
 </script>
 </body>
