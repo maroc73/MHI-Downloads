@@ -459,7 +459,7 @@ ar:{nav:"▶ الفيديوهات",hero:"▶ شاهد فيديوهات الشر�
 fr:{nav:"▶ Vidéos",hero:"▶ Voir les vidéos",h:"Vidéos de présentation du logiciel",lead:"Découvrez chaque section du logiciel, étape par étape, dans l'ordre des sections.",open:"Ouvrir la vidéo",titles:["Inscription et liaison du téléphone","Tableau de bord","Dépôts","Fournisseurs","Clients","Produits","Devis","Factures","Bons de livraison","Présences et enregistrement des présences","Salariés","Paie","Tâches","Rendez-vous","Dépenses","Rapports","Paramètres et comptes","Protection des données et sauvegarde","Liaison des ordinateurs"]},
 en:{nav:"▶ Videos",hero:"▶ Watch the videos",h:"Program walkthrough videos",lead:"Watch every section of the program, step by step, in program order.",open:"Open the video",titles:["Registration and phone linking","Dashboard","Warehouses","Suppliers","Clients","Products","Quotes","Invoices","Delivery notes","Attendance and attendance recording","Employees","Payroll","Tasks","Appointments","Expenses","Reports","Settings and accounts","Data protection and backup","Computer linking"]}
 };
-function renderVideos(l){
+var POSTERS={"01-inscription":"poster-01-inscription-ar.png","02-dashboard":"poster-02-dashboard-ar.png","04-suppliers":"poster-04-suppliers-ar.png","05-clients":"poster-05-clients-ar.png"};function renderVideos(l){
  if(!TXT[l])l="fr";
  var t=TXT[l];
  document.getElementById("nav-videos").textContent=t.nav;
@@ -472,11 +472,11 @@ function renderVideos(l){
   var card=document.createElement("div");card.className="vcard";
   var box=document.createElement("div");box.className="vbox";
   var btn=document.createElement("button");btn.type="button";btn.className="vplay";
-  btn.setAttribute("aria-label",t.titles[i]);
+  btn.setAttribute("aria-label",t.titles[i]);if(POSTERS[slug]){btn.style.backgroundImage="url("+BASE+POSTERS[slug]+")";btn.style.backgroundSize="cover";btn.style.backgroundPosition="center";}
   btn.innerHTML='<span class="tri">▶</span><span class="num">'+(i+1)+" / 19</span>";
   btn.addEventListener("click",function(){
     var v=document.createElement("video");
-    v.controls=true;v.autoplay=true;v.playsInline=true;v.preload="auto";v.src=BASE+file;
+    v.controls=true;v.autoplay=true;v.playsInline=true;v.preload="auto";if(POSTERS[slug])v.poster=BASE+POSTERS[slug];v.src=BASE+file;
     box.innerHTML="";box.appendChild(v);
     var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
   });
